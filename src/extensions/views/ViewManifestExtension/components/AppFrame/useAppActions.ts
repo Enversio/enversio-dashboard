@@ -1,4 +1,6 @@
 import { Actions, DispatchResponseEvent } from "@saleor/app-sdk/app-bridge";
+
+type ExtendedActions = Actions | { type: "popupClose"; payload: { actionId: string } };
 import { captureMessage } from "@sentry/react";
 import { useEffect, useState } from "react";
 
@@ -35,7 +37,7 @@ export const useAppActions = (
    * Store if app has performed a handshake with Dashboard, to avoid sending events before that
    */
   const [handshakeDone, setHandshakeDone] = useState(false);
-  const handleAction = (action: Actions | undefined): DispatchResponseEvent | void => {
+  const handleAction = (action: ExtendedActions | undefined): DispatchResponseEvent | void => {
     switch (action?.type) {
       case "notification": {
         return handleNotification(action);

@@ -9,11 +9,17 @@ import {
   FormPayloadUpdate,
   NotificationAction,
   NotifyReady,
-  PopupClose,
   RedirectAction,
   RequestPermissions,
   UpdateRouting,
 } from "@saleor/app-sdk/app-bridge";
+
+type PopupClose = {
+  type: "popupClose";
+  payload: {
+    actionId: string;
+  };
+};
 import { useIntl } from "react-intl";
 import urlJoin from "url-join";
 
