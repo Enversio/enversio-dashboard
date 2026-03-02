@@ -11,7 +11,7 @@ FROM pnpm AS deps
 
 COPY --chown=1000:1000 ./package.json ./pnpm-lock.yaml ./.npmrc /app/
 RUN --mount=type=cache,mode=0700,uid=1000,gid=1000,target=/pnpm/store \
-		pnpm install --frozen-lockfile
+		pnpm install --no-frozen-lockfile
 
 FROM pnpm AS source
 

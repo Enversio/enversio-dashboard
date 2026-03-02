@@ -1,10 +1,23 @@
 #!/bin/sh
 
 # Replaces environment variables in the bundle's index.html file with their respective values.
+# Also updates nginx port to match Railway's PORT variable.
 # This script is automatically picked up by the nginx entrypoint on startup.
 
 set -e
 
+# --- Railway PORT support ---
+# Railway injects a PORT env variable; nginx must listen on it.
+NGINX_CONF="/etc/nginx/conf.d/default.conf"
+LISTEN_PORT="${PORT:-80}"
+if [ "$LISTEN_PORT" != "80" ]; then
+  echo "Updating nginx to listen on port $LISTEN_PORT (Railway PORT)"
+  sed -i "s/listen\s*80/listen $LISTEN_PORT/" "$NGINX_CONF"
+else
+  echo "Using default nginx port 80"
+fi
+
+# --- Index.html environment variable replacement ---
 INDEX_BUNDLE_PATH="/app/dashboard/index.html"
 
 # Function to replace environment variables
